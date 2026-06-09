@@ -1,0 +1,1865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bhagya Laxmi Finance - Offline Loan Management</title>
+<style>
+    :root {
+        --primary-red: #dc2626;
+        --primary-red-dark: #b91c1c;
+        --primary-red-light: #ef4444;
+        --glass-bg: rgba(255, 255, 255, 0.92);
+    }
+    
+    * {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        box-sizing: border-box;
+    }
+    
+    @font-face {
+        font-family: 'Inter';
+        font-style: normal;
+        font-weight: 300 900;
+        font-display: swap;
+        src: local('Inter'), local('Segoe UI'), local('Helvetica'), local('Arial');
+    }
+    
+    @font-face {
+        font-family: 'Font Awesome 6 Free';
+        font-style: normal;
+        font-weight: 900;
+        src: local('normal');
+    }
+    
+    .fa, .fas {
+        font-family: "Font Awesome 6 Free", "FontAwesome", sans-serif;
+        font-weight: 900;
+        font-style: normal;
+        display: inline-block;
+        text-rendering: auto;
+    }
+    
+    .fa-landmark:before { content: "🏛"; }
+    .fa-plus-circle:before { content: "➕"; }
+    .fa-users:before { content: "👥"; }
+    .fa-file-invoice-dollar:before { content: "📄"; }
+    .fa-calendar-check:before { content: "📅"; }
+    .fa-arrow-up:before { content: "↑"; }
+    .fa-chart-line:before { content: "📈"; }
+    .fa-calendar-day:before { content: "📆"; }
+    .fa-search:before { content: "🔍"; }
+    .fa-filter:before { content: "⚙"; }
+    .fa-download:before { content: "⬇"; }
+    .fa-upload:before { content: "⬆"; }
+    .fa-folder-open:before { content: "📂"; }
+    .fa-arrow-left:before { content: "←"; }
+    .fa-edit:before { content: "✏"; }
+    .fa-user:before { content: "👤"; }
+    .fa-user-circle:before { content: "👤"; }
+    .fa-map-marker-alt:before { content: "📍"; }
+    .fa-car:before { content: "🚗"; }
+    .fa-phone:before { content: "📞"; }
+    .fa-rupee-sign:before { content: "₹"; }
+    .fa-calendar-alt:before { content: "📅"; }
+    .fa-money-bill-wave:before { content: "💵"; }
+    .fa-list-ol:before { content: "📋"; }
+    .fa-sticky-note:before { content: "📝"; }
+    .fa-save:before { content: "💾"; }
+    .fa-times:before { content: "✖"; }
+    .fa-user-plus:before { content: "👤+"; }
+    .fa-check:before { content: "✓"; }
+    .fa-user-edit:before { content: "✏👤"; }
+    .fa-money-check-alt:before { content: "💰"; }
+    .fa-calendar-check:before { content: "✓📅"; }
+    .fa-comment-alt:before { content: "💬"; }
+    .fa-check-circle:before { content: "✓"; }
+    .fa-clock:before { content: "⏰"; }
+    .fa-exclamation-triangle:before { content: "⚠"; }
+    .fa-check-double:before { content: "✓✓"; }
+    .fa-trash:before { content: "🗑"; }
+    
+    body {
+        background: linear-gradient(135deg, #fff5f5 0%, #ffffff 50%, #fff5f5 100%);
+        min-height: 100vh;
+        line-height: 1.6;
+        margin: 0;
+        padding: 0;
+        font-size: 14px;
+    }
+    
+    .glass {
+        background: var(--glass-bg);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+    }
+    
+    .glass-strong {
+        background: rgba(255, 255, 255, 0.98);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+    }
+    
+    .shine-effect {
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .shine-effect::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.4) 50%, transparent 70%);
+        transform: rotate(45deg);
+        animation: shine 3s infinite;
+        pointer-events: none;
+    }
+    
+    @keyframes shine {
+        0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+        100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+    }
+    
+    .card-hover {
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .card-hover:hover {
+        transform: translateY(-6px) scale(1.01);
+        box-shadow: 0 25px 35px -10px rgba(220, 38, 38, 0.15), 0 15px 15px -10px rgba(220, 38, 38, 0.08);
+    }
+    
+    .btn-primary {
+        background: linear-gradient(135deg, var(--primary-red) 0%, var(--primary-red-dark) 100%);
+        transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 4px 14px 0 rgba(220, 38, 38, 0.25);
+        white-space: nowrap;
+        color: #ffffff !important;
+        border: none;
+        cursor: pointer;
+    }
+    
+    .btn-primary:hover {
+        background: linear-gradient(135deg, var(--primary-red-dark) 0%, #991b1b 100%);
+        box-shadow: 0 8px 24px -4px rgba(220, 38, 38, 0.45);
+        transform: translateY(-2px);
+        color: #ffffff !important;
+    }
+    
+    .btn-primary:active {
+        transform: translateY(0px) scale(0.98);
+        box-shadow: 0 4px 14px 0 rgba(220, 38, 38, 0.25);
+    }
+    
+    .btn-secondary {
+        background: white;
+        border: 2px solid var(--primary-red);
+        color: var(--primary-red);
+        transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: 0 2px 8px 0 rgba(0, 0, 0, 0.05);
+        cursor: pointer;
+    }
+    
+    .btn-secondary:hover {
+        background: var(--primary-red);
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px -4px rgba(220, 38, 38, 0.35);
+    }
+    
+    .btn-secondary:active {
+        transform: translateY(0px) scale(0.98);
+    }
+    
+    .table-row-hover {
+        transition: all 0.2s ease;
+    }
+    
+    .table-row-hover:hover {
+        background: linear-gradient(90deg, rgba(220,38,38,0.04) 0%, rgba(255,255,255,0.9) 100%);
+    }
+    
+    .emi-row-paid {
+        background: linear-gradient(90deg, rgba(16,185,129,0.08) 0%, rgba(255,255,255,0.95) 100%) !important;
+    }
+    
+    .page-transition {
+        animation: fadeInScale 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    @keyframes fadeInScale {
+        from {
+            opacity: 0;
+            transform: scale(0.96) translateY(12px);
+        }
+        to {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+    }
+    
+    .status-badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.375rem 0.875rem;
+        border-radius: 9999px;
+        font-size: 0.8125rem;
+        font-weight: 600;
+        letter-spacing: 0.025em;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        white-space: nowrap;
+        color: #ffffff !important;
+    }
+    
+    .status-paid {
+        background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        color: white !important;
+    }
+    
+    .status-pending {
+        background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+        color: white !important;
+    }
+    
+    .status-overdue {
+        background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+        color: white !important;
+    }
+    
+    .input-focus {
+        transition: all 0.2s ease;
+    }
+    
+    .input-focus:focus {
+        border-color: var(--primary-red);
+        box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.1), 0 2px 8px rgba(220, 38, 38, 0.08);
+        transform: translateY(-1px);
+        outline: none;
+    }
+    
+    .modal-overlay {
+        background: rgba(0, 0, 0, 0.6);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        animation: fadeIn 0.25s ease;
+    }
+    
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+    
+    .modal-content {
+        animation: modalSlideUp 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    @keyframes modalSlideUp {
+        from {
+            opacity: 0;
+            transform: translateY(40px) scale(0.95);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+    
+    .gradient-text {
+        background: linear-gradient(135deg, var(--primary-red) 0%, var(--primary-red-dark) 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+    
+    .custom-scrollbar::-webkit-scrollbar {
+        width: 10px;
+        height: 10px;
+    }
+    
+    .custom-scrollbar::-webkit-scrollbar-track {
+        background: #fef2f2;
+        border-radius: 10px;
+    }
+    
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: linear-gradient(180deg, var(--primary-red-light), var(--primary-red));
+        border-radius: 10px;
+        border: 2px solid #fef2f2;
+    }
+    
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+        background: var(--primary-red);
+    }
+    
+    @keyframes slideInRight {
+        from {
+            opacity: 0;
+            transform: translateX(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+    
+    .slide-in {
+        animation: slideInRight 0.3s ease-out;
+    }
+    
+    .info-card {
+        transition: all 0.2s ease;
+    }
+    
+    .info-card:hover {
+        background: rgba(254, 242, 242, 0.5);
+        transform: translateX(4px);
+    }
+    
+    .paid-btn {
+        transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        white-space: nowrap;
+        color: #ffffff !important;
+    }
+    
+    .paid-btn:hover {
+        transform: scale(1.05);
+        box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+    }
+    
+    .paid-btn:active {
+        transform: scale(0.98);
+    }
+
+    .payment-info {
+        font-size: 0.7rem;
+        color: #059669;
+        font-weight: 600;
+        margin-top: 0.25rem;
+        line-height: 1.4;
+    }
+
+    .table-container {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .customer-table {
+        min-width: 1400px;
+        width: 100%;
+        table-layout: auto;
+        border-collapse: collapse;
+    }
+
+    .customer-table thead {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+    }
+
+    .customer-table th {
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        font-weight: 700;
+        padding: 1rem 0.75rem;
+        white-space: nowrap;
+        color: #ffffff !important;
+        background: linear-gradient(135deg, var(--primary-red) 0%, var(--primary-red-dark) 100%);
+        text-align: left;
+    }
+
+    .customer-table td {
+        padding: 0.875rem 0.75rem;
+        font-size: 14px;
+        vertical-align: middle;
+        line-height: 1.6;
+        color: #1f2937;
+        border-bottom: 1px solid #f3f4f6;
+    }
+
+    .amount-cell {
+        font-weight: 700;
+        text-align: right;
+        color: #1f2937 !important;
+        font-size: 14px;
+        white-space: nowrap;
+        font-family: 'Inter', monospace;
+    }
+
+    .amount-large {
+        font-size: 15px;
+        font-weight: 800;
+    }
+
+    .col-index { width: 50px; min-width: 50px; }
+    .col-name { min-width: 150px; }
+    .col-father { min-width: 150px; }
+    .col-address { min-width: 200px; white-space: normal; word-wrap: break-word; }
+    .col-vehicle { width: 120px; min-width: 120px; }
+    .col-mobile { width: 120px; min-width: 120px; }
+    .col-date { width: 110px; min-width: 110px; }
+    .col-emi { width: 110px; min-width: 110px; }
+    .col-amount { width: 120px; min-width: 120px; }
+    .col-actions { width: 100px; min-width: 100px; }
+
+    .text-overflow-wrap {
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+        white-space: normal;
+    }
+
+    .hidden { display: none !important; }
+    
+    .max-w-7xl { max-width: 80rem; margin: 0 auto; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+    .py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+    .p-4 { padding: 1rem; }
+    .p-5 { padding: 1.25rem; }
+    .p-6 { padding: 1.5rem; }
+    .pt-2 { padding-top: 0.5rem; }
+    .pt-6 { padding-top: 1.5rem; }
+    .pb-4 { padding-bottom: 1rem; }
+    .px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+    
+    .mb-4 { margin-bottom: 1rem; }
+    .mb-5 { margin-bottom: 1.25rem; }
+    .mb-6 { margin-bottom: 1.5rem; }
+    .mt-1 { margin-top: 0.25rem; }
+    .mt-1\.5 { margin-top: 0.375rem; }
+    .mt-2 { margin-top: 0.5rem; }
+    .mt-3 { margin-top: 0.75rem; }
+    .mr-1 { margin-right: 0.25rem; }
+    .mr-1\.5 { margin-right: 0.375rem; }
+    .mr-2 { margin-right: 0.5rem; }
+    .mr-3 { margin-right: 0.75rem; }
+    
+    .flex { display: flex; }
+    .inline-flex { display: inline-flex; }
+    .grid { display: grid; }
+    .block { display: block; }
+    .inline-block { display: inline-block; }
+    
+    .flex-1 { flex: 1 1 0%; }
+    .flex-shrink-0 { flex-shrink: 0; }
+    .items-center { align-items: center; }
+    .items-start { align-items: flex-start; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-4 { gap: 1rem; }
+    .space-x-2 > * + * { margin-left: 0.5rem; }
+    .space-x-3 > * + * { margin-left: 0.75rem; }
+    .space-y-2 > * + * { margin-top: 0.5rem; }
+    .space-y-4 > * + * { margin-top: 1rem; }
+    
+    .w-full { width: 100%; }
+    .w-12 { width: 3rem; }
+    .w-14 { width: 3.5rem; }
+    .w-24 { width: 6rem; }
+    .h-12 { height: 3rem; }
+    .h-14 { height: 3.5rem; }
+    .h-24 { height: 6rem; }
+    .min-w-0 { min-width: 0; }
+    
+    .text-xs { font-size: 0.75rem; }
+    .text-sm { font-size: 0.875rem; }
+    .text-base { font-size: 1rem; }
+    .text-lg { font-size: 1.125rem; }
+    .text-xl { font-size: 1.25rem; }
+    .text-2xl { font-size: 1.5rem; }
+    .text-3xl { font-size: 1.875rem; }
+    
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .font-black { font-weight: 900; }
+    
+    .text-center { text-align: center; }
+    .text-left { text-align: left; }
+    .text-right { text-align: right; }
+    
+    .text-white { color: #ffffff; }
+    .text-gray-500 { color: #6b7280; }
+    .text-gray-600 { color: #4b5563; }
+    .text-gray-700 { color: #374151; }
+    .text-gray-800 { color: #1f2937; }
+    .text-gray-900 { color: #111827; }
+    .text-red-600 { color: #dc2626; }
+    .text-red-700 { color: #b91c1c; }
+    .text-green-600 { color: #16a34a; }
+    .text-green-700 { color: #15803d; }
+    .text-orange-600 { color: #ea580c; }
+    .text-blue-600 { color: #2563eb; }
+    
+    .bg-white { background-color: #ffffff; }
+    .bg-gray-50 { background-color: #f9fafb; }
+    .bg-red-50 { background-color: #fef2f2; }
+    .bg-green-50 { background-color: #f0fdf4; }
+    .bg-orange-50 { background-color: #fff7ed; }
+    
+    .border { border-width: 1px; }
+    .border-2 { border-width: 2px; }
+    .border-t-2 { border-top-width: 2px; }
+    .border-b { border-bottom-width: 1px; }
+    .border-gray-100 { border-color: #f3f4f6; }
+    .border-gray-200 { border-color: #e5e7eb; }
+    .border-gray-300 { border-color: #d1d5db; }
+    .border-red-100 { border-color: #fee2e2; }
+    .border-red-200 { border-color: #fecaca; }
+    .border-green-200 { border-color: #bbf7d0; }
+    .border-green-600 { border-color: #16a34a; }
+    .border-green-700 { border-color: #15803d; }
+    
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-2xl { border-radius: 1rem; }
+    .rounded-t-2xl { border-top-left-radius: 1rem; border-top-right-radius: 1rem; }
+    
+    .shadow-lg { box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); }
+    .shadow-xl { box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04); }
+    .shadow-2xl { box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); }
+    
+    .sticky { position: sticky; }
+    .fixed { position: fixed; }
+    .relative { position: relative; }
+    .absolute { position: absolute; }
+    .top-0 { top: 0; }
+    .inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+    .bottom-6 { bottom: 1.5rem; }
+    .right-6 { right: 1.5rem; }
+    .z-40 { z-index: 40; }
+    .z-50 { z-index: 50; }
+    
+    .overflow-hidden { overflow: hidden; }
+    .overflow-y-auto { overflow-y: auto; }
+    .overflow-x-auto { overflow-x: auto; }
+    .resize-none { resize: none; }
+    
+    .cursor-pointer { cursor: pointer; }
+    .appearance-none { appearance: none; }
+    
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .break-words { word-wrap: break-word; }
+    .whitespace-nowrap { white-space: nowrap; }
+    .uppercase { text-transform: uppercase; }
+    .font-mono { font-family: ui-monospace, monospace; }
+    .tracking-tight { letter-spacing: -0.025em; }
+    
+    .hover\:underline:hover { text-decoration: underline; }
+    .hover\:bg-gray-50:hover { background-color: #f9fafb; }
+    .hover\:text-red-700:hover { color: #b91c1c; }
+    .hover\:text-white:hover { color: #ffffff; }
+    .hover\:bg-red-600:hover { background-color: #dc2626; }
+    .hover\:bg-white\/20:hover { background-color: rgba(255, 255, 255, 0.2); }
+    .hover\:scale-105:hover { transform: scale(1.05); }
+    
+    .transition-all { transition-property: all; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+    .outline-none { outline: 2px solid transparent; outline-offset: 2px; }
+    
+    @media (min-width: 640px) {
+        .sm\:block { display: block; }
+        .sm\:inline { display: inline; }
+        .sm\:hidden { display: none; }
+        .sm\:flex-row { flex-direction: row; }
+        .sm\:items-center { align-items: center; }
+        .sm\:justify-between { justify-content: space-between; }
+        .sm\:text-2xl { font-size: 1.5rem; }
+        .sm\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+        .sm\:py-8 { padding-top: 2rem; padding-bottom: 2rem; }
+        .sm\:col-span-2 { grid-column: span 2 / span 2; }
+    }
+    
+    @media (min-width: 768px) {
+        .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .md\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        .md\:gap-5 { gap: 1.25rem; }
+        .md\:col-span-1 { grid-column: span 1 / span 1; }
+    }
+    
+    @media (min-width: 1024px) {
+        .lg\:px-8 { padding-left: 2rem; padding-right: 2rem; }
+        .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        .lg\:col-span-1 { grid-column: span 1 / span 1; }
+        .lg\:col-span-2 { grid-column: span 2 / span 2; }
+        .lg\:sticky { position: sticky; }
+        .lg\:top-24 { top: 6rem; }
+    }
+    
+    @media (max-width: 768px) {
+        .customer-table {
+            min-width: 1200px;
+        }
+        .col-address { min-width: 180px; }
+        .customer-table td {
+            font-size: 13px;
+        }
+    }
+
+    @media (max-width: 640px) {
+        .customer-table th {
+            font-size: 12px;
+            padding: 0.75rem 0.5rem;
+        }
+        .customer-table td {
+            font-size: 13px;
+            padding: 0.75rem 0.5rem;
+        }
+    }
+    
+    .row-past-due {
+        background-color: #fef3c7 !important;
+    }
+    
+    input[type="file"] {
+        display: none;
+    }
+</style>
+</head>
+<body class="custom-scrollbar">
+    <div id="app">
+        <header class="glass-strong sticky top-0 z-40 border-b border-red-100 shadow-md">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center py-4 gap-4">
+                    <div class="flex items-center space-x-3 flex-1 min-w-0">
+                        <div class="shine-effect w-12 h-12 rounded-xl bg-gradient-to-br from-red-600 to-red-800 flex items-center justify-center shadow-xl flex-shrink-0">
+                            <i class="fas fa-landmark text-white text-xl"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <h1 class="text-xl sm:text-2xl font-black gradient-text tracking-tight truncate">Bhagya Laxmi Finance</h1>
+                            <p class="text-xs text-gray-500 font-medium hidden sm:block">Offline Loan Management System</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-2 flex-shrink-0">
+                        <button onclick="exportData()" class="btn-secondary px-3 sm:px-4 py-2.5 rounded-xl font-bold flex items-center space-x-2 text-sm">
+                            <i class="fas fa-download"></i>
+                            <span class="hidden sm:inline">Export</span>
+                        </button>
+                        <label for="importFile" class="btn-secondary px-3 sm:px-4 py-2.5 rounded-xl font-bold flex items-center space-x-2 text-sm cursor-pointer">
+                            <i class="fas fa-upload"></i>
+                            <span class="hidden sm:inline">Import</span>
+                        </label>
+                        <input type="file" id="importFile" accept=".json" onchange="importData(event)">
+                        <button onclick="openAddCustomerModal()" class="btn-primary px-4 sm:px-6 py-2.5 rounded-xl font-bold flex items-center space-x-2 text-sm shadow-xl">
+                            <i class="fas fa-plus-circle"></i>
+                            <span class="hidden sm:inline">Add Customer</span>
+                            <span class="sm:hidden">Add</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main id="dashboardView" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 page-transition">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5 mb-6">
+                <div class="card-hover glass rounded-2xl p-5 border border-red-100 shadow-lg">
+                    <div class="flex items-center justify-between gap-4">
+                        <div class="flex-1 min-w-0">
+                            <p class="text-sm font-semibold text-gray-600 truncate">Total Customers</p>
+                            <p class="text-3xl font-black gradient-text mt-2" id="totalCustomers">0</p>
+                            <p class="text-xs text-green-600 mt-1.5 font-medium truncate"><i class="fas fa-arrow-up"></i> Active accounts</p>
+                        </div>
+                        <div class="w-14 h-14 bg-gradient-to-br from-red-500 to-red-700 rounded-xl flex items-center justify-center shadow-lg flex-shrink-0">
+                            <i class="fas fa-users text-white text-xl"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card-hover glass rounded-2xl p-5 border border-red-100 shadow-lg">
+                    <div class="flex items-center justify-between gap-4">
+                        <div class="flex-1 min-w-0">
+                            <p class="text-sm font-semibold text-gray-600 truncate">Active Loans</p>
+                            <p class="text-3xl font-black gradient-text mt-2" id="activeLoans">0</p>
+                            <p class="text-xs text-blue-600 mt-1.5 font-medium truncate"><i class="fas fa-chart-line"></i> Running EMI</p>
+                        </div>
+                        <div class="w-14 h-14 bg-gradient-to-br from-blue-500 to-blue-700 rounded-xl flex items-center justify-center shadow-lg flex-shrink-0">
+                            <i class="fas fa-file-invoice-dollar text-white text-xl"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card-hover glass rounded-2xl p-5 border border-red-100 shadow-lg sm:col-span-2 lg:col-span-1">
+                    <div class="flex items-center justify-between gap-4">
+                        <div class="flex-1 min-w-0">
+                            <p class="text-sm font-semibold text-gray-600 truncate">EMI Due This Month</p>
+                            <p class="text-3xl font-black gradient-text mt-2" id="dueThisMonth">0</p>
+                            <p class="text-xs text-orange-600 mt-1.5 font-medium truncate"><i class="fas fa-calendar-day"></i> Upcoming payments</p>
+                        </div>
+                        <div class="w-14 h-14 bg-gradient-to-br from-orange-500 to-orange-700 rounded-xl flex items-center justify-center shadow-lg flex-shrink-0">
+                            <i class="fas fa-calendar-check text-white text-xl"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass rounded-2xl p-4 sm:p-5 mb-5 border border-red-100 shadow-lg">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <div class="relative">
+                        <i class="fas fa-search absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 text-sm pointer-events-none"></i>
+                        <input type="text" id="searchInput" placeholder="Search by name, vehicle, mobile..." 
+                               class="w-full pl-11 pr-4 py-3 rounded-xl border-2 border-gray-200 input-focus transition-all outline-none bg-white text-sm font-medium">
+                    </div>
+                    <div class="relative">
+                        <i class="fas fa-filter absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 text-sm pointer-events-none"></i>
+                        <select id="statusFilter" class="w-full pl-11 pr-4 py-3 rounded-xl border-2 border-gray-200 input-focus transition-all outline-none bg-white appearance-none text-sm font-medium cursor-pointer">
+                            <option value="">All Status</option>
+                            <option value="active">Active</option>
+                            <option value="completed">Completed</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass rounded-2xl border border-red-100 shadow-xl overflow-hidden">
+                <div class="table-container custom-scrollbar">
+                    <table class="customer-table">
+                        <thead>
+                            <tr>
+                                <th class="col-index text-left">#</th>
+                                <th class="col-name text-left">Customer Name</th>
+                                <th class="col-father text-left">Father Name</th>
+                                <th class="col-address text-left">Address</th>
+                                <th class="col-vehicle text-left">Vehicle No.</th>
+                                <th class="col-mobile text-left">Mobile</th>
+                                <th class="col-date text-left">Loan Date</th>
+                                <th class="col-date text-left">Due Date</th>
+                                <th class="col-amount text-right">EMI Amount</th>
+                                <th class="col-emi text-left">Next EMI</th>
+                                <th class="col-actions text-center">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="customerTableBody">
+                        </tbody>
+                    </table>
+                </div>
+                <div id="emptyState" class="hidden text-center py-16">
+                    <i class="fas fa-folder-open text-7xl text-gray-300 mb-4"></i>
+                    <h3 class="text-xl font-bold text-gray-700 mb-2">No Customers Found</h3>
+                    <p class="text-gray-500 mb-6 text-sm">Start by adding your first customer</p>
+                    <button onclick="openAddCustomerModal()" class="btn-primary px-6 py-3 rounded-xl font-bold text-sm">
+                        <i class="fas fa-plus-circle mr-2"></i>Add Customer
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <main id="customerDetailView" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 page-transition">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6">
+                <button onclick="showDashboard()" class="flex items-center space-x-2 text-red-600 hover:text-red-700 font-bold transition-all w-fit">
+                    <i class="fas fa-arrow-left"></i>
+                    <span>Back to Dashboard</span>
+                </button>
+                <button onclick="openEditCustomerModal()" class="btn-secondary px-5 py-2.5 rounded-xl font-bold flex items-center space-x-2 text-sm w-fit">
+                    <i class="fas fa-edit"></i>
+                    <span>Edit Customer</span>
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="lg:col-span-1">
+                    <div class="glass rounded-2xl p-6 border border-red-100 shadow-lg lg:sticky lg:top-24">
+                        <div class="text-center mb-6">
+                            <div class="shine-effect w-24 h-24 bg-gradient-to-br from-red-500 via-red-600 to-red-700 rounded-2xl mx-auto flex items-center justify-center shadow-2xl mb-4">
+                                <i class="fas fa-user text-white text-4xl"></i>
+                            </div>
+                            <h2 class="text-2xl font-black text-gray-800" id="detailCustomerName"></h2>
+                            <p class="text-xs text-gray-500 font-medium mt-1" id="detailCustomerId"></p>
+                        </div>
+                        
+                        <div class="space-y-2">
+                            <div class="info-card flex items-start space-x-3 p-3 rounded-xl">
+                                <i class="fas fa-user-circle text-red-600 mt-0.5 text-lg flex-shrink-0"></i>
+                                <div class="flex-1 min-w-0">
+                                    <p class="text-xs text-gray-500 font-semibold">Father's Name</p>
+                                    <p class="font-bold text-gray-800 text-sm break-words" id="detailFatherName"></p>
+                                </div>
+                            </div>
+                            <div class="info-card flex items-start space-x-3 p-3 rounded-xl">
+                                <i class="fas fa-map-marker-alt text-red-600 mt-0.5 text-lg flex-shrink-0"></i>
+                                <div class="flex-1 min-w-0">
+                                    <p class="text-xs text-gray-500 font-semibold">Address</p>
+                                    <p class="font-bold text-gray-800 text-sm break-words" id="detailAddress"></p>
+                                </div>
+                            </div>
+                            <div class="info-card flex items-start space-x-3 p-3 rounded-xl">
+                                <i class="fas fa-car text-red-600 mt-0.5 text-lg flex-shrink-0"></i>
+                                <div class="flex-1 min-w-0">
+                                    <p class="text-xs text-gray-500 font-semibold">Vehicle Number</p>
+                                    <p class="font-bold text-gray-800 text-sm" id="detailVehicle"></p>
+                                </div>
+                            </div>
+                            <div class="info-card flex items-start space-x-3 p-3 rounded-xl">
+                                <i class="fas fa-phone text-red-600 mt-0.5 text-lg flex-shrink-0"></i>
+                                <div class="flex-1 min-w-0">
+                                    <p class="text-xs text-gray-500 font-semibold">Mobile</p>
+                                    <p class="font-bold text-gray-800 text-sm" id="detailMobile"></p>
+                                </div>
+                            </div>
+                            <div class="info-card flex items-start space-x-3 p-3 rounded-xl">
+                                <i class="fas fa-rupee-sign text-red-600 mt-0.5 text-lg flex-shrink-0"></i>
+                                <div class="flex-1 min-w-0">
+                                    <p class="text-xs text-gray-500 font-semibold">Loan Amount</p>
+                                    <p class="font-bold text-gray-800 text-base" id="detailLoanAmount"></p>
+                                </div>
+                            </div>
+                            <div class="info-card flex items-start space-x-3 p-3 rounded-xl">
+                                <i class="fas fa-calendar-alt text-red-600 mt-0.5 text-lg flex-shrink-0"></i>
+                                <div class="flex-1 min-w-0">
+                                    <p class="text-xs text-gray-500 font-semibold">Loan Date</p>
+                                    <p class="font-bold text-gray-800 text-sm" id="detailLoanDate"></p>
+                                </div>
+                            </div>
+                            <div class="info-card flex items-start space-x-3 p-3 rounded-xl">
+                                <i class="fas fa-money-bill-wave text-red-600 mt-0.5 text-lg flex-shrink-0"></i>
+                                <div class="flex-1 min-w-0">
+                                    <p class="text-xs text-gray-500 font-semibold">EMI Amount</p>
+                                    <p class="font-bold text-gray-800 text-base" id="detailEmiAmount"></p>
+                                </div>
+                            </div>
+                            <div class="info-card flex items-start space-x-3 p-3 rounded-xl">
+                                <i class="fas fa-list-ol text-red-600 mt-0.5 text-lg flex-shrink-0"></i>
+                                <div class="flex-1 min-w-0">
+                                    <p class="text-xs text-gray-500 font-semibold">Total Installments</p>
+                                    <p class="font-bold text-gray-800 text-sm" id="detailTotalInstallments"></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 pt-6 border-t-2 border-red-100">
+                            <label class="block text-sm font-bold text-gray-700 mb-2">
+                                <i class="fas fa-sticky-note text-red-600 mr-2"></i>Customer Notes
+                            </label>
+                            <textarea id="customerNote" rows="4" 
+                                      class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 input-focus transition-all outline-none bg-white resize-none text-sm"
+                                      placeholder="Add remarks or notes about this customer..."></textarea>
+                            <button onclick="saveNote()" class="btn-primary w-full mt-3 py-2.5 rounded-xl font-bold text-sm">
+                                <i class="fas fa-save mr-2"></i>Save Note
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-2">
+                    <div class="glass rounded-2xl border border-red-100 shadow-xl overflow-hidden">
+                        <div class="bg-gradient-to-r from-red-600 via-red-700 to-red-800 px-6 py-4">
+                            <h3 class="text-xl font-black text-white flex items-center">
+                                <i class="fas fa-calendar-alt mr-3"></i>EMI Schedule
+                            </h3>
+                        </div>
+                        <div class="p-5">
+                            <div class="grid grid-cols-3 gap-3 mb-5">
+                                <div class="bg-gradient-to-br from-green-50 to-green-100 rounded-xl p-4 border-2 border-green-200">
+                                    <p class="text-xs text-green-700 font-bold uppercase">Paid</p>
+                                    <p class="text-2xl font-black text-green-700 mt-1" id="paidCount">0</p>
+                                </div>
+                                <div class="bg-gradient-to-br from-orange-50 to-orange-100 rounded-xl p-4 border-2 border-orange-200">
+                                    <p class="text-xs text-orange-700 font-bold uppercase">Pending</p>
+                                    <p class="text-2xl font-black text-orange-700 mt-1" id="pendingCount">0</p>
+                                </div>
+                                <div class="bg-gradient-to-br from-red-50 to-red-100 rounded-xl p-4 border-2 border-red-200">
+                                    <p class="text-xs text-red-700 font-bold uppercase">Overdue</p>
+                                    <p class="text-2xl font-black text-red-700 mt-1" id="overdueCount">0</p>
+                                </div>
+                            </div>
+                            
+                            <div class="overflow-x-auto custom-scrollbar rounded-xl border-2 border-gray-200">
+                                <table class="w-full">
+                                    <thead class="bg-gray-50">
+                                        <tr>
+                                            <th class="px-4 py-3 text-left text-xs font-black text-gray-700 uppercase">#</th>
+                                            <th class="px-4 py-3 text-left text-xs font-black text-gray-700 uppercase">Due Date</th>
+                                            <th class="px-4 py-3 text-right text-xs font-black text-gray-700 uppercase" style="min-width: 120px;">Amount</th>
+                                            <th class="px-4 py-3 text-left text-xs font-black text-gray-700 uppercase">Status</th>
+                                            <th class="px-4 py-3 text-center text-xs font-black text-gray-700 uppercase">Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="emiScheduleBody" class="bg-white">
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="addCustomerModal" class="hidden fixed inset-0 z-50 modal-overlay flex items-center justify-center p-4">
+        <div class="modal-content glass-strong rounded-2xl w-full max-w-2xl border-2 border-red-200 shadow-2xl" style="max-height: 92vh; overflow: hidden; display: flex; flex-direction: column;">
+            <div class="bg-gradient-to-r from-red-600 via-red-700 to-red-800 px-6 py-4 flex-shrink-0">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-xl font-black text-white flex items-center">
+                        <i class="fas fa-user-plus mr-3"></i>Add New Customer
+                    </h3>
+                    <button onclick="closeAddCustomerModal()" class="text-white hover:bg-white/20 rounded-lg p-2 transition-all">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="overflow-y-auto custom-scrollbar flex-1">
+                <form id="addCustomerForm" class="p-6 space-y-4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2">Customer Name <span class="text-red-600">*</span></label>
+                            <input type="text" name="customerName" required 
+                                   class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 input-focus transition-all outline-none bg-white text-sm font-medium"
+                                   placeholder="Enter full name">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2">Father's Name <span class="text-red-600">*</span></label>
+                            <input type="text" name="fatherName" required 
+                                   class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 input-focus transition-all outline-none bg-white text-sm font-medium"
+                                   placeholder="Enter father's name">
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block text-sm font-bold text-gray-700 mb-2">Address <span class="text-red-600">*</span></label>
+                            <textarea name="address" required rows="2"
+                                      class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 input-focus transition-all outline-none bg-white resize-none text-sm font-medium"
+                                      placeholder="Enter complete address"></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2">Vehicle Number <span class="text-red-600">*</span></label>
+                            <input type="text" name="vehicleNumber" required 
+                                   class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 input-focus transition-all outline-none bg-white text-sm font-medium uppercase"
+                                   placeholder="MH12AB1234">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2">Mobile Number <span class="text-red-600">*</span></label>
+                            <input type="tel" name="mobileNumber" required pattern="[0-9]{10}"
+                                   class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 input-focus transition-all outline-none bg-white text-sm font-medium"
+                                   placeholder="9876543210">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2">Loan Amount <span class="text-red-600">*</span></label>
+                            <input type="number" name="loanAmount" required min="1"
+                                   class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 input-focus transition-all outline-none bg-white text-sm font-medium"
+                                   placeholder="100000">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2">Loan Date <span class="text-red-600">*</span></label>
+                            <input type="date" name="loanDate" required 
+                                   class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 input-focus transition-all outline-none bg-white text-sm font-medium">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2">EMI Amount <span class="text-red-600">*</span></label>
+                            <input type="number" name="emiAmount" required min="1"
+                                   class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 input-focus transition-all outline-none bg-white text-sm font-medium"
+                                   placeholder="5000">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2">Total Installments <span class="text-red-600">*</span></label>
+                            <input type="number" name="totalInstallments" required min="1"
+                                   class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 input-focus transition-all outline-none bg-white text-sm font-medium"
+                                   placeholder="24">
+                        </div>
+                    </div>
+                    
+                    <div class="flex space-x-3 pt-2">
+                        <button type="button" onclick="closeAddCustomerModal()" 
+                                class="flex-1 px-6 py-3 rounded-xl border-2 border-gray-300 text-gray-700 font-bold hover:bg-gray-50 transition-all text-sm">
+                            Cancel
+                        </button>
+                        <button type="submit" class="flex-1 btn-primary px-6 py-3 rounded-xl font-bold text-sm">
+                            <i class="fas fa-check mr-2"></i>Add Customer
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="editCustomerModal" class="hidden fixed inset-0 z-50 modal-overlay flex items-center justify-center p-4">
+        <div class="modal-content glass-strong rounded-2xl w-full max-w-2xl border-2 border-red-200 shadow-2xl" style="max-height: 92vh; overflow: hidden; display: flex; flex-direction: column;">
+            <div class="bg-gradient-to-r from-red-600 via-red-700 to-red-800 px-6 py-4 flex-shrink-0">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-xl font-black text-white flex items-center">
+                        <i class="fas fa-user-edit mr-3"></i>Edit Customer
+                    </h3>
+                    <button onclick="closeEditCustomerModal()" class="text-white hover:bg-white/20 rounded-lg p-2 transition-all">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="overflow-y-auto custom-scrollbar flex-1">
+                <form id="editCustomerForm" class="p-6 space-y-4">
+                    <input type="hidden" name="customerId" id="editCustomerId">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2">Customer Name <span class="text-red-600">*</span></label>
+                            <input type="text" name="customerName" id="editCustomerName" required 
+                                   class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 input-focus transition-all outline-none bg-white text-sm font-medium"
+                                   placeholder="Enter full name">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2">Father's Name <span class="text-red-600">*</span></label>
+                            <input type="text" name="fatherName" id="editFatherName" required 
+                                   class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 input-focus transition-all outline-none bg-white text-sm font-medium"
+                                   placeholder="Enter father's name">
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block text-sm font-bold text-gray-700 mb-2">Address <span class="text-red-600">*</span></label>
+                            <textarea name="address" id="editAddress" required rows="2"
+                                      class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 input-focus transition-all outline-none bg-white resize-none text-sm font-medium"
+                                      placeholder="Enter complete address"></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2">Vehicle Number <span class="text-red-600">*</span></label>
+                            <input type="text" name="vehicleNumber" id="editVehicleNumber" required 
+                                   class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 input-focus transition-all outline-none bg-white text-sm font-medium uppercase"
+                                   placeholder="MH12AB1234">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2">Mobile Number <span class="text-red-600">*</span></label>
+                            <input type="tel" name="mobileNumber" id="editMobileNumber" required pattern="[0-9]{10}"
+                                   class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 input-focus transition-all outline-none bg-white text-sm font-medium"
+                                   placeholder="9876543210">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2">Loan Amount <span class="text-red-600">*</span></label>
+                            <input type="number" name="loanAmount" id="editLoanAmount" required min="1"
+                                   class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 input-focus transition-all outline-none bg-white text-sm font-medium"
+                                   placeholder="100000">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2">Loan Date <span class="text-red-600">*</span></label>
+                            <input type="date" name="loanDate" id="editLoanDate" required 
+                                   class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 input-focus transition-all outline-none bg-white text-sm font-medium">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2">EMI Amount <span class="text-red-600">*</span></label>
+                            <input type="number" name="emiAmount" id="editEmiAmount" required min="1"
+                                   class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 input-focus transition-all outline-none bg-white text-sm font-medium"
+                                   placeholder="5000">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2">Total Installments <span class="text-red-600">*</span></label>
+                            <input type="number" name="totalInstallments" id="editTotalInstallments" required min="1"
+                                   class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 input-focus transition-all outline-none bg-white text-sm font-medium"
+                                   placeholder="24">
+                        </div>
+                    </div>
+                    
+                    <div class="flex space-x-3 pt-2">
+                        <button type="button" onclick="closeEditCustomerModal()" 
+                                class="flex-1 px-6 py-3 rounded-xl border-2 border-gray-300 text-gray-700 font-bold hover:bg-gray-50 transition-all text-sm">
+                            Cancel
+                        </button>
+                        <button type="submit" class="flex-1 btn-primary px-6 py-3 rounded-xl font-bold text-sm">
+                            <i class="fas fa-save mr-2"></i>Update Customer
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="emiPaymentModal" class="hidden fixed inset-0 z-50 modal-overlay flex items-center justify-center p-4">
+        <div class="modal-content glass-strong rounded-2xl w-full max-w-md border-2 border-green-200 shadow-2xl">
+            <div class="bg-gradient-to-r from-green-600 via-green-700 to-green-800 px-6 py-4 rounded-t-2xl">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-xl font-black text-white flex items-center">
+                        <i class="fas fa-money-check-alt mr-3"></i>Record EMI Payment
+                    </h3>
+                    <button onclick="closeEmiPaymentModal()" class="text-white hover:bg-white/20 rounded-lg p-2 transition-all">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <form id="emiPaymentForm" class="p-6 space-y-4">
+                <input type="hidden" id="paymentCustomerId">
+                <input type="hidden" id="paymentInstallmentNo">
+                
+                <div class="bg-green-50 border-2 border-green-200 rounded-xl p-4 mb-4">
+                    <div class="flex items-center justify-between text-sm">
+                        <span class="font-bold text-gray-700">Installment #</span>
+                        <span class="font-black text-green-700" id="paymentInstallmentDisplay"></span>
+                    </div>
+                    <div class="flex items-center justify-between text-sm mt-2">
+                        <span class="font-bold text-gray-700">Due Date</span>
+                        <span class="font-black text-green-700" id="paymentDueDateDisplay"></span>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-gray-700 mb-2">
+                        <i class="fas fa-calendar-check text-green-600 mr-2"></i>Payment Date <span class="text-red-600">*</span>
+                    </label>
+                    <input type="date" name="paymentDate" id="paymentDate" required 
+                           class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 input-focus transition-all outline-none bg-white text-sm font-medium">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-bold text-gray-700 mb-2">
+                        <i class="fas fa-rupee-sign text-green-600 mr-2"></i>Paid Amount <span class="text-red-600">*</span>
+                    </label>
+                    <input type="number" name="paidAmount" id="paidAmount" required min="1" step="0.01"
+                           class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 input-focus transition-all outline-none bg-white text-sm font-medium"
+                           placeholder="Enter amount paid">
+                    <p class="text-xs text-gray-500 mt-1.5 font-medium">Default EMI amount is pre-filled, you can edit manually</p>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-bold text-gray-700 mb-2">
+                        <i class="fas fa-comment-alt text-green-600 mr-2"></i>Remarks (Optional)
+                    </label>
+                    <textarea name="remarks" id="paymentRemarks" rows="2"
+                              class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 input-focus transition-all outline-none bg-white resize-none text-sm font-medium"
+                              placeholder="Cash, UPI, Bank Transfer, etc."></textarea>
+                </div>
+                
+                <div class="flex space-x-3 pt-2">
+                    <button type="button" onclick="closeEmiPaymentModal()" 
+                            class="flex-1 px-6 py-3 rounded-xl border-2 border-gray-300 text-gray-700 font-bold hover:bg-gray-50 transition-all text-sm">
+                        Cancel
+                    </button>
+                    <button type="submit" class="flex-1 px-6 py-3 rounded-xl font-bold text-sm shadow-lg hover:scale-105 transition-all" style="background: linear-gradient(to right, #16a34a, #15803d); color: white;">
+                        <i class="fas fa-check-circle mr-2"></i>Confirm Payment
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="toast" class="hidden fixed bottom-6 right-6 glass-strong rounded-xl shadow-2xl border-2 border-red-200 px-5 py-4 z-50 slide-in max-w-sm">
+        <div class="flex items-center space-x-3">
+            <div id="toastIcon" class="w-11 h-11 rounded-full flex items-center justify-center flex-shrink-0"></div>
+            <div class="flex-1">
+                <p id="toastTitle" class="font-bold text-gray-800 text-sm"></p>
+                <p id="toastMessage" class="text-xs text-gray-600 mt-0.5"></p>
+            </div>
+        </div>
+    </div>
+
+<script>
+    // Vanilla JS Date utilities to replace dayjs
+    const DateUtils = {
+        format: function(date, formatStr) {
+            const d = new Date(date);
+            const day = String(d.getDate()).padStart(2, '0');
+            const month = String(d.getMonth() + 1).padStart(2, '0');
+            const year = d.getFullYear();
+            const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+            const monthsFull = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+            
+            return formatStr
+                .replace('YYYY', year)
+                .replace('YY', String(year).slice(-2))
+                .replace('MMMM', monthsFull[d.getMonth()])
+                .replace('MMM', months[d.getMonth()])
+                .replace('MM', month)
+                .replace('DD', day);
+        },
+        
+        addMonths: function(date, months) {
+            const d = new Date(date);
+            d.setMonth(d.getMonth() + months);
+            return d;
+        },
+        
+        subtractMonths: function(date, months) {
+            const d = new Date(date);
+            d.setMonth(d.getMonth() - months);
+            return d;
+        },
+        
+        subtractDays: function(date, days) {
+            const d = new Date(date);
+            d.setDate(d.getDate() - days);
+            return d;
+        },
+        
+        isBefore: function(date1, date2, unit = 'day') {
+            const d1 = new Date(date1);
+            const d2 = new Date(date2);
+            if (unit === 'day') {
+                d1.setHours(0, 0, 0, 0);
+                d2.setHours(0, 0, 0, 0);
+            }
+            return d1 < d2;
+        },
+        
+        isSameMonth: function(date1, date2) {
+            const d1 = new Date(date1);
+            const d2 = new Date(date2);
+            return d1.getMonth() === d2.getMonth() && d1.getFullYear() === d2.getFullYear();
+        },
+        
+        getMonth: function(date) {
+            return new Date(date).getMonth();
+        },
+        
+        getYear: function(date) {
+            return new Date(date).getFullYear();
+        },
+        
+        today: function() {
+            return new Date();
+        },
+        
+        parse: function(dateStr) {
+            return new Date(dateStr);
+        }
+    };
+    
+    let customers = [];
+    let currentCustomerId = null;
+    let customerEmis = {};
+    let selectedPaymentData = null;
+    
+    // Storage key
+    const STORAGE_KEY = 'bhagyaLaxmiFinanceData';
+
+    // Load data from localStorage
+    function loadData() {
+        try {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            if (saved) {
+                const data = JSON.parse(saved);
+                customers = data.customers || [];
+                customerEmis = data.customerEmis || {};
+            } else {
+                initSampleData();
+            }
+        } catch (e) {
+            console.error('Error loading data:', e);
+            initSampleData();
+        }
+    }
+
+    // Save data to localStorage
+    function saveData() {
+        try {
+            const data = {
+                customers: customers,
+                customerEmis: customerEmis,
+                lastUpdated: new Date().toISOString()
+            };
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        } catch (e) {
+            console.error('Error saving data:', e);
+            showToast('Error!', 'Failed to save data', 'error');
+        }
+    }
+
+    // Format number to Indian currency format
+    function formatIndianCurrency(amount) {
+        if (amount === null || amount === undefined) return '₹0';
+        const num = parseFloat(amount);
+        if (num >= 10000000) {
+            return '₹' + (num / 10000000).toFixed(2) + ' Cr';
+        } else if (num >= 100000) {
+            return '₹' + (num / 100000).toFixed(2) + ' L';
+        } else {
+            return '₹' + num.toLocaleString('en-IN', {
+                maximumFractionDigits: 2,
+                minimumFractionDigits: 0
+            });
+        }
+    }
+
+    // Initialize with sample data
+    function initSampleData() {
+        const today = DateUtils.today();
+        const sampleData = [
+            {
+                id: 1,
+                customerName: "Rajesh Kumar",
+                fatherName: "Suresh Kumar",
+                address: "123, MG Road, Mumbai, Maharashtra 400001",
+                vehicleNumber: "MH01AB1234",
+                mobileNumber: "9876543210",
+                loanAmount: 500000,
+                loanDate: DateUtils.format(DateUtils.subtractMonths(today, 3), 'YYYY-MM-DD'),
+                emiAmount: 25000,
+                totalInstallments: 24,
+                note: "Regular payer, excellent track record"
+            },
+            {
+                id: 2,
+                customerName: "Priya Sharma",
+                fatherName: "Ramesh Sharma",
+                address: "456, FC Road, Pune, Maharashtra 411001",
+                vehicleNumber: "MH12CD5678",
+                mobileNumber: "9876543211",
+                loanAmount: 300000,
+                loanDate: DateUtils.format(DateUtils.subtractMonths(today, 1), 'YYYY-MM-DD'),
+                emiAmount: 15000,
+                totalInstallments: 24,
+                note: "New customer, first EMI due"
+            }
+        ];
+        
+        customers = sampleData;
+        customers.forEach(customer => {
+            generateEmiSchedule(customer);
+        });
+        saveData();
+    }
+
+    function generateEmiSchedule(customer) {
+        const emis = [];
+        const loanDate = new Date(customer.loanDate);
+        
+        for (let i = 0; i < customer.totalInstallments; i++) {
+            const dueDate = DateUtils.addMonths(loanDate, i + 1);
+            const today = DateUtils.today();
+            let status = 'pending';
+            let paidDate = null;
+            let paidAmount = null;
+            let remarks = null;
+            
+            if (DateUtils.isBefore(dueDate, today, 'day')) {
+                if (Math.random() > 0.3) {
+                    status = 'paid';
+                    const randomDays = Math.floor(Math.random() * 5);
+                    paidDate = DateUtils.format(DateUtils.subtractDays(dueDate, randomDays), 'YYYY-MM-DD');
+                    paidAmount = customer.emiAmount + (Math.random() > 0.7 ? Math.floor(Math.random() * 1000) : 0);
+                    remarks = Math.random() > 0.5 ? 'Cash Payment' : 'UPI Transfer';
+                } else {
+                    status = 'overdue';
+                }
+            }
+            
+            emis.push({
+                installmentNo: i + 1,
+                dueDate: DateUtils.format(dueDate, 'YYYY-MM-DD'),
+                amount: customer.emiAmount,
+                status: status,
+                paidDate: paidDate,
+                paidAmount: paidAmount,
+                remarks: remarks
+            });
+        }
+        customerEmis[customer.id] = emis;
+    }
+
+    function calculateNextEmiDate(customer) {
+        const emis = customerEmis[customer.id];
+        if (!emis) return '-';
+        
+        try {
+            const nextEmi = emis.find(emi => emi.status === 'pending' || emi.status === 'overdue');
+            if (!nextEmi) return 'Completed';
+            
+            const isOverdue = DateUtils.isBefore(new Date(nextEmi.dueDate), DateUtils.today(), 'day');
+            const dateStr = DateUtils.format(nextEmi.dueDate, 'DD MMM YYYY');
+            return isOverdue ? `${dateStr} (Overdue)` : dateStr;
+        } catch (e) {
+            console.error('Error calculating next EMI date:', e);
+            return '-';
+        }
+    }
+
+    function calculateDueDate(customer) {
+        try {
+            const loanDate = new Date(customer.loanDate);
+            const totalMonths = customer.totalInstallments;
+            const dueDate = DateUtils.addMonths(loanDate, totalMonths);
+            return DateUtils.format(dueDate, 'DD MMM YYYY');
+        } catch (e) {
+            console.error('Error calculating due date:', e);
+            return '-';
+        }
+    }
+
+    function renderCustomerTable() {
+        const tbody = document.getElementById('customerTableBody');
+        const emptyState = document.getElementById('emptyState');
+        const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+        const statusFilter = document.getElementById('statusFilter').value;
+        
+        let filteredCustomers = customers.filter(customer => {
+            const matchesSearch = customer.customerName.toLowerCase().includes(searchTerm) ||
+                                customer.vehicleNumber.toLowerCase().includes(searchTerm) ||
+                                customer.mobileNumber.includes(searchTerm) ||
+                                customer.fatherName.toLowerCase().includes(searchTerm);
+            
+            if (statusFilter === 'active') {
+                const emis = customerEmis[customer.id] || [];
+                const hasPending = emis.some(emi => emi.status === 'pending' || emi.status === 'overdue');
+                return matchesSearch && hasPending;
+            } else if (statusFilter === 'completed') {
+                const emis = customerEmis[customer.id] || [];
+                const allPaid = emis.every(emi => emi.status === 'paid');
+                return matchesSearch && allPaid;
+            }
+            return matchesSearch;
+        });
+        
+        if (filteredCustomers.length === 0) {
+            tbody.innerHTML = '';
+            emptyState.classList.remove('hidden');
+            return;
+        }
+        
+        emptyState.classList.add('hidden');
+        tbody.innerHTML = filteredCustomers.map((customer, index) => {
+            const nextEmiDate = calculateNextEmiDate(customer);
+            const isOverdue = nextEmiDate.includes('Overdue');
+            const isCompleted = nextEmiDate === 'Completed';
+            
+            let emiClass = 'text-orange-600';
+            if (isOverdue) emiClass = 'text-red-600';
+            else if (isCompleted) emiClass = 'text-green-600';
+            
+            return `
+            <tr class="table-row-hover border-b border-gray-100">
+                <td class="text-gray-900 font-semibold">${index + 1}</td>
+                <td>
+                    <button onclick="showCustomerDetail(${customer.id})" 
+                            class="text-red-600 hover:text-red-700 font-bold hover:underline transition-all flex items-center space-x-2 text-sm">
+                        <i class="fas fa-user-circle text-base flex-shrink-0"></i>
+                        <span class="text-left">${customer.customerName}</span>
+                    </button>
+                </td>
+                <td class="text-gray-700 font-medium">${customer.fatherName}</td>
+                <td class="text-gray-700 font-medium text-overflow-wrap" title="${customer.address}">${customer.address}</td>
+                <td>
+                    <span class="inline-block font-mono bg-gradient-to-r from-red-50 to-red-100 text-red-700 px-2.5 py-1 rounded-lg font-bold text-xs border border-red-200 whitespace-nowrap">${customer.vehicleNumber}</span>
+                </td>
+                <td class="text-gray-700 font-semibold whitespace-nowrap">${customer.mobileNumber}</td>
+                <td class="text-gray-700 font-medium whitespace-nowrap">${DateUtils.format(customer.loanDate, 'DD MMM YYYY')}</td>
+                <td class="text-gray-700 font-medium whitespace-nowrap">${calculateDueDate(customer)}</td>
+                <td class="amount-cell">${formatIndianCurrency(customer.emiAmount)}</td>
+                <td>
+                    <span class="font-bold ${emiClass} whitespace-nowrap">${nextEmiDate}</span>
+                </td>
+                <td class="text-center">
+                    <button onclick="deleteCustomer(${customer.id})" 
+                            class="text-red-600 hover:text-white hover:bg-red-600 p-2 rounded-lg transition-all duration-200"
+                            title="Delete Customer">
+                        <i class="fas fa-trash text-sm"></i>
+                    </button>
+                </td>
+            </tr>
+        `}).join('');
+    }
+
+    function showCustomerDetail(customerId) {
+        const customer = customers.find(c => c.id === customerId);
+        if (!customer) return;
+        
+        currentCustomerId = customerId;
+        
+        document.getElementById('dashboardView').classList.add('hidden');
+        document.getElementById('customerDetailView').classList.remove('hidden');
+        
+        document.getElementById('detailCustomerName').textContent = customer.customerName;
+        document.getElementById('detailCustomerId').textContent = `Customer ID: #${customer.id.toString().padStart(4, '0')}`;
+        document.getElementById('detailFatherName').textContent = customer.fatherName;
+        document.getElementById('detailAddress').textContent = customer.address;
+        document.getElementById('detailVehicle').textContent = customer.vehicleNumber;
+        document.getElementById('detailMobile').textContent = customer.mobileNumber;
+        document.getElementById('detailLoanAmount').textContent = formatIndianCurrency(customer.loanAmount);
+        document.getElementById('detailLoanDate').textContent = DateUtils.format(customer.loanDate, 'DD MMMM YYYY');
+        document.getElementById('detailEmiAmount').textContent = formatIndianCurrency(customer.emiAmount);
+        document.getElementById('detailTotalInstallments').textContent = `${customer.totalInstallments} Months`;
+        document.getElementById('customerNote').value = customer.note || '';
+        
+        renderEmiSchedule(customer);
+        window.scrollTo(0, 0);
+    }
+
+    function renderEmiSchedule(customer) {
+        const emis = customerEmis[customer.id] || [];
+        const tbody = document.getElementById('emiScheduleBody');
+        
+        let paidCount = 0, pendingCount = 0, overdueCount = 0;
+        
+        tbody.innerHTML = emis.map(emi => {
+            const today = DateUtils.today();
+            const dueDate = new Date(emi.dueDate);
+            let actualStatus = emi.status;
+            
+            if (actualStatus === 'pending' && DateUtils.isBefore(dueDate, today, 'day')) {
+                actualStatus = 'overdue';
+            }
+            
+            if (actualStatus === 'paid') paidCount++;
+            else if (actualStatus === 'pending') pendingCount++;
+            else if (actualStatus === 'overdue') overdueCount++;
+            
+            let rowClass = '';
+            if (actualStatus === 'paid') {
+                rowClass = 'emi-row-paid';
+            } else if ((actualStatus === 'pending' || actualStatus === 'overdue') && DateUtils.isBefore(dueDate, today, 'day')) {
+                rowClass = 'row-past-due';
+            }
+            
+            const statusBadge = {
+                'paid': `<div><span class="status-badge status-paid"><i class="fas fa-check-circle mr-1.5"></i>Paid</span>${emi.paidDate ? `<div class="payment-info"><i class="fas fa-calendar-check mr-1"></i>${DateUtils.format(emi.paidDate, 'DD MMM YY')} ${emi.paidAmount ? `<br><i class="fas fa-rupee-sign mr-1"></i>${formatIndianCurrency(emi.paidAmount).replace('₹', '')}` : ''}</div>` : ''}</div>`,
+                'pending': '<span class="status-badge status-pending"><i class="fas fa-clock mr-1.5"></i>Pending</span>',
+                'overdue': '<span class="status-badge status-overdue"><i class="fas fa-exclamation-triangle mr-1.5"></i>Overdue</span>'
+            };
+            
+            const paidBtn = !['paid'].includes(emi.status)
+                ? `<button onclick="openEmiPaymentModal(${customer.id}, ${emi.installmentNo}, ${emi.amount}, '${emi.dueDate}')" 
+                           class="paid-btn text-white font-bold text-xs bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 px-4 py-2 rounded-lg transition-all border-2 border-green-600 hover:border-green-700 shadow-md">
+                       <i class="fas fa-check-circle mr-1.5"></i>Mark Paid
+                   </button>`
+                : `<div class="text-gray-400 text-xs font-semibold flex flex-col items-center justify-center">
+                       <i class="fas fa-check-double mb-1"></i>
+                       <span>Paid</span>
+                   </div>`;
+            
+            return `
+                <tr class="${rowClass}" style="border-bottom: 1px solid #f3f4f6;">
+                    <td class="px-4 py-3.5 text-sm font-black text-gray-900">#${emi.installmentNo}</td>
+                    <td class="px-4 py-3.5 text-sm text-gray-700 font-semibold whitespace-nowrap">${DateUtils.format(emi.dueDate, 'DD MMM YYYY')}</td>
+                    <td class="px-4 py-3.5 amount-cell amount-large">${formatIndianCurrency(emi.amount)}</td>
+                    <td class="px-4 py-3.5 text-sm">${statusBadge[actualStatus]}</td>
+                    <td class="px-4 py-3.5 text-sm text-center">${paidBtn}</td>
+                </tr>
+            `;
+        }).join('');
+        
+        document.getElementById('paidCount').textContent = paidCount;
+        document.getElementById('pendingCount').textContent = pendingCount;
+        document.getElementById('overdueCount').textContent = overdueCount;
+    }
+
+    function showDashboard() {
+        document.getElementById('customerDetailView').classList.add('hidden');
+        document.getElementById('dashboardView').classList.remove('hidden');
+        currentCustomerId = null;
+        renderCustomerTable();
+        updateStats();
+        window.scrollTo(0, 0);
+    }
+
+    function openAddCustomerModal() {
+        document.getElementById('addCustomerModal').classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        // Set default date to today
+        document.querySelector('#addCustomerForm input[name="loanDate"]').value = DateUtils.format(DateUtils.today(), 'YYYY-MM-DD');
+    }
+
+    function closeAddCustomerModal() {
+        document.getElementById('addCustomerModal').classList.add('hidden');
+        document.body.style.overflow = 'auto';
+        document.getElementById('addCustomerForm').reset();
+    }
+
+    function openEditCustomerModal() {
+        if (!currentCustomerId) return;
+        const customer = customers.find(c => c.id === currentCustomerId);
+        if (!customer) return;
+        
+        document.getElementById('editCustomerId').value = customer.id;
+        document.getElementById('editCustomerName').value = customer.customerName;
+        document.getElementById('editFatherName').value = customer.fatherName;
+        document.getElementById('editAddress').value = customer.address;
+        document.getElementById('editVehicleNumber').value = customer.vehicleNumber;
+        document.getElementById('editMobileNumber').value = customer.mobileNumber;
+        document.getElementById('editLoanAmount').value = customer.loanAmount;
+        document.getElementById('editLoanDate').value = customer.loanDate;
+        document.getElementById('editEmiAmount').value = customer.emiAmount;
+        document.getElementById('editTotalInstallments').value = customer.totalInstallments;
+        
+        document.getElementById('editCustomerModal').classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeEditCustomerModal() {
+        document.getElementById('editCustomerModal').classList.add('hidden');
+        document.body.style.overflow = 'auto';
+        document.getElementById('editCustomerForm').reset();
+    }
+
+    function openEmiPaymentModal(customerId, installmentNo, amount, dueDate) {
+        selectedPaymentData = { customerId, installmentNo, amount };
+        
+        document.getElementById('paymentCustomerId').value = customerId;
+        document.getElementById('paymentInstallmentNo').value = installmentNo;
+        document.getElementById('paymentInstallmentDisplay').textContent = `#${installmentNo}`;
+        document.getElementById('paymentDueDateDisplay').textContent = DateUtils.format(dueDate, 'DD MMM YYYY');
+        document.getElementById('paymentDate').value = DateUtils.format(DateUtils.today(), 'YYYY-MM-DD');
+        document.getElementById('paidAmount').value = amount;
+        document.getElementById('paymentRemarks').value = '';
+        
+        document.getElementById('emiPaymentModal').classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeEmiPaymentModal() {
+        document.getElementById('emiPaymentModal').classList.add('hidden');
+        document.body.style.overflow = 'auto';
+        document.getElementById('emiPaymentForm').reset();
+        selectedPaymentData = null;
+    }
+
+    document.getElementById('emiPaymentForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const customerId = parseInt(document.getElementById('paymentCustomerId').value);
+        const installmentNo = parseInt(document.getElementById('paymentInstallmentNo').value);
+        const paymentDate = document.getElementById('paymentDate').value;
+        const paidAmount = parseFloat(document.getElementById('paidAmount').value);
+        const remarks = document.getElementById('paymentRemarks').value.trim();
+        
+        if (!paymentDate || !paidAmount || paidAmount <= 0) {
+            showToast('Error!', 'Please enter valid payment details', 'error');
+            return;
+        }
+        
+        const emis = customerEmis[customerId];
+        const emi = emis.find(e => e.installmentNo === installmentNo);
+        
+        if (emi) {
+            emi.status = 'paid';
+            emi.paidDate = paymentDate;
+            emi.paidAmount = paidAmount;
+            emi.remarks = remarks;
+            
+            const customer = customers.find(c => c.id === customerId);
+            renderEmiSchedule(customer);
+            renderCustomerTable();
+            updateStats();
+            saveData();
+            closeEmiPaymentModal();
+            showToast('Payment Recorded!', `Installment #${installmentNo} marked as paid. Amount: ${formatIndianCurrency(paidAmount)}`, 'success');
+        }
+    });
+
+    document.getElementById('addCustomerForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const formData = new FormData(e.target);
+        
+        const loanAmount = parseFloat(formData.get('loanAmount'));
+        const emiAmount = parseFloat(formData.get('emiAmount'));
+        const totalInstallments = parseInt(formData.get('totalInstallments'));
+        
+        if (loanAmount <= 0 || emiAmount <= 0 || totalInstallments <= 0) {
+            showToast('Error!', 'Please enter valid amounts', 'error');
+            return;
+        }
+        
+        const newCustomer = {
+            id: customers.length > 0 ? Math.max(...customers.map(c => c.id)) + 1 : 1,
+            customerName: formData.get('customerName').trim(),
+            fatherName: formData.get('fatherName').trim(),
+            address: formData.get('address').trim(),
+            vehicleNumber: formData.get('vehicleNumber').toUpperCase().trim(),
+            mobileNumber: formData.get('mobileNumber').trim(),
+            loanAmount: loanAmount,
+            loanDate: formData.get('loanDate'),
+            emiAmount: emiAmount,
+            totalInstallments: totalInstallments,
+            note: ''
+        };
+        
+        customers.push(newCustomer);
+        generateEmiSchedule(newCustomer);
+        renderCustomerTable();
+        updateStats();
+        saveData();
+        closeAddCustomerModal();
+        showToast('Success!', 'Customer added successfully', 'success');
+    });
+
+    document.getElementById('editCustomerForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const formData = new FormData(e.target);
+        const customerId = parseInt(formData.get('customerId'));
+        
+        const customerIndex = customers.findIndex(c => c.id === customerId);
+        if (customerIndex === -1) return;
+        
+        const oldInstallments = customers[customerIndex].totalInstallments;
+        const newInstallments = parseInt(formData.get('totalInstallments'));
+        const oldEmiAmount = customers[customerIndex].emiAmount;
+        const newEmiAmount = parseFloat(formData.get('emiAmount'));
+        const oldLoanDate = customers[customerIndex].loanDate;
+        const newLoanDate = formData.get('loanDate');
+        
+        customers[customerIndex] = {
+            ...customers[customerIndex],
+            customerName: formData.get('customerName').trim(),
+            fatherName: formData.get('fatherName').trim(),
+            address: formData.get('address').trim(),
+            vehicleNumber: formData.get('vehicleNumber').toUpperCase().trim(),
+            mobileNumber: formData.get('mobileNumber').trim(),
+            loanAmount: parseFloat(formData.get('loanAmount')),
+            loanDate: newLoanDate,
+            emiAmount: newEmiAmount,
+            totalInstallments: newInstallments
+        };
+        
+        if (oldInstallments !== newInstallments || oldEmiAmount !== newEmiAmount || oldLoanDate !== newLoanDate) {
+            generateEmiSchedule(customers[customerIndex]);
+        }
+        
+        renderCustomerTable();
+        updateStats();
+        showCustomerDetail(customerId);
+        saveData();
+        closeEditCustomerModal();
+        showToast('Updated!', 'Customer details updated successfully', 'success');
+    });
+
+    function deleteCustomer(customerId) {
+        if (confirm('Are you sure you want to delete this customer? All EMI data will be lost.')) {
+            customers = customers.filter(c => c.id !== customerId);
+            delete customerEmis[customerId];
+            renderCustomerTable();
+            updateStats();
+            saveData();
+            showToast('Deleted', 'Customer removed successfully', 'success');
+        }
+    }
+
+    function saveNote() {
+        if (currentCustomerId) {
+            const customer = customers.find(c => c.id === currentCustomerId);
+            customer.note = document.getElementById('customerNote').value.trim();
+            saveData();
+            showToast('Saved!', 'Customer note updated successfully', 'success');
+        }
+    }
+
+    function updateStats() {
+        document.getElementById('totalCustomers').textContent = customers.length;
+        
+        let activeLoans = 0;
+        let dueThisMonth = 0;
+        const today = DateUtils.today();
+        const currentMonth = DateUtils.getMonth(today);
+        const currentYear = DateUtils.getYear(today);
+        
+        customers.forEach(customer => {
+            const emis = customerEmis[customer.id] || [];
+            const hasPending = emis.some(emi => emi.status === 'pending' || emi.status === 'overdue');
+            if (hasPending) activeLoans++;
+            
+            emis.forEach(emi => {
+                if (emi.status === 'pending') {
+                    const dueDate = new Date(emi.dueDate);
+                    if (DateUtils.getMonth(dueDate) === currentMonth && DateUtils.getYear(dueDate) === currentYear) {
+                        dueThisMonth++;
+                    }
+                } else if (emi.status === 'overdue') {
+                    dueThisMonth++;
+                }
+            });
+        });
+        
+        document.getElementById('activeLoans').textContent = activeLoans;
+        document.getElementById('dueThisMonth').textContent = dueThisMonth;
+    }
+
+    function showToast(title, message, type) {
+        const toast = document.getElementById('toast');
+        const icon = document.getElementById('toastIcon');
+        const toastTitle = document.getElementById('toastTitle');
+        const toastMessage = document.getElementById('toastMessage');
+        
+        if (type === 'success') {
+            icon.className = 'w-11 h-11 rounded-full flex items-center justify-center bg-gradient-to-br from-green-100 to-green-200 flex-shrink-0';
+            icon.innerHTML = '<i class="fas fa-check text-green-600 text-lg"></i>';
+        } else {
+            icon.className = 'w-11 h-11 rounded-full flex items-center justify-center bg-gradient-to-br from-red-100 to-red-200 flex-shrink-0';
+            icon.innerHTML = '<i class="fas fa-times text-red-600 text-lg"></i>';
+        }
+        
+        toastTitle.textContent = title;
+        toastMessage.textContent = message;
+        toast.classList.remove('hidden');
+        
+        setTimeout(() => {
+            toast.classList.add('hidden');
+        }, 3000);
+    }
+
+    function exportData() {
+        const exportDataObj = {
+            version: '1.0',
+            exportDate: new Date().toISOString(),
+            customers: customers,
+            customerEmis: customerEmis
+        };
+        const dataStr = JSON.stringify(exportDataObj, null, 2);
+        const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
+        const exportFileDefaultName = `bhagya_laxmi_finance_backup_${DateUtils.format(DateUtils.today(), 'YYYY-MM-DD')}.json`;
+        const linkElement = document.createElement('a');
+        linkElement.setAttribute('href', dataUri);
+        linkElement.setAttribute('download', exportFileDefaultName);
+        linkElement.click();
+        showToast('Exported!', 'Data backup downloaded successfully', 'success');
+    }
+
+    function importData(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            try {
+                const imported = JSON.parse(e.target.result);
+                
+                if (!imported.customers || !imported.customerEmis) {
+                    showToast('Error!', 'Invalid backup file format', 'error');
+                    return;
+                }
+                
+                if (confirm('This will replace all existing data. Continue?')) {
+                    customers = imported.customers;
+                    customerEmis = imported.customerEmis;
+                    saveData();
+                    renderCustomerTable();
+                    updateStats();
+                    showToast('Imported!', 'Data restored successfully', 'success');
+                    
+                    if (currentCustomerId) {
+                        showDashboard();
+                    }
+                }
+            } catch (error) {
+                console.error('Import error:', error);
+                showToast('Error!', 'Failed to import data. Invalid file.', 'error');
+            }
+        };
+        reader.readAsText(file);
+        event.target.value = '';
+    }
+
+    document.getElementById('searchInput').addEventListener('input', renderCustomerTable);
+    document.getElementById('statusFilter').addEventListener('change', renderCustomerTable);
+
+    // Initialize app
+    function init() {
+        loadData();
+        renderCustomerTable();
+        updateStats();
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
+
+    // Prevent form submission on Enter in search
+    document.getElementById('searchInput').addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+        }
+    });
+</script>
+<script>(function(){document.addEventListener("click",function(e){var a=e.target.closest("[data-product-id]");if(!a)return;e.preventDefault();var pid=a.getAttribute("data-product-id");if(pid)parent.postMessage({type:"ecto-artifact-link-click",productId:pid},"*")})})();</script>
+</body>
+</html>
